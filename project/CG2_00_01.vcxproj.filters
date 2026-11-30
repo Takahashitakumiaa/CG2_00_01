@@ -43,6 +43,9 @@
     <Filter Include="ソース ファイル\engine\Audio">
       <UniqueIdentifier>{ebb2cdef-ea47-4f4e-9ea6-6ed878764e3b}</UniqueIdentifier>
     </Filter>
+    <Filter Include="ソース ファイル\engine\Sprite">
+      <UniqueIdentifier>{dab98cf3-b552-4720-b859-86baed79bb8f}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="externals\imgui\imgui.cpp">
@@ -95,6 +98,12 @@
     </ClCompile>
     <ClCompile Include="engine\Audio\Audio.cpp">
       <Filter>ソース ファイル\engine\Audio</Filter>
+    </ClCompile>
+    <ClCompile Include="engine\Sprite\SpriteBase.cpp">
+      <Filter>ソース ファイル\engine\Sprite</Filter>
+    </ClCompile>
+    <ClCompile Include="engine\Sprite\Sprite.cpp">
+      <Filter>ソース ファイル\engine\Sprite</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -162,6 +171,12 @@
     </ClInclude>
     <ClInclude Include="engine\Audio\Audio.h">
       <Filter>ソース ファイル\engine\Audio</Filter>
+    </ClInclude>
+    <ClInclude Include="engine\Sprite\SpriteBase.h">
+      <Filter>ソース ファイル\engine\Sprite</Filter>
+    </ClInclude>
+    <ClInclude Include="engine\Sprite\Sprite.h">
+      <Filter>ソース ファイル\engine\Sprite</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

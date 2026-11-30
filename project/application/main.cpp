@@ -20,6 +20,8 @@
 #include "WindowsApp.h"
 #include "DirectXBasics.h"
 #include "D3DResourceLeakChecker.h"
+#include "Sprite.h"
+#include "SpriteBase.h"
 #include "Audio.h"
 #include <random>
 #include <numbers>
@@ -286,6 +288,11 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 		//DirectXの初期化
 		dxBasics = new DirectXBasics();
 		dxBasics->Initialize(windowsApp);
+
+		SpriteBase* spriteBase = nullptr;
+		//スプライト共通部の初期化
+		spriteBase = new SpriteBase;
+		spriteBase->Initialize(dxBasics);
 
 		//RootSignature作成
 		D3D12_ROOT_SIGNATURE_DESC descriptionRootSignature{};
@@ -914,6 +921,9 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 		DebugCamera debugCamera;
 		debugCamera.Initialize();
 
+		/*Sprite* sprite = new Sprite();
+		sprite->Initialize();*/
+
 #pragma endregion
 #pragma region IMGUI
 #ifdef USE_IMGUI
@@ -1166,6 +1176,8 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 
 				dxBasics->GetCommandList()->DrawInstanced(UINT(modelData.vertices.size()), 1, 0, 0);
 
+				spriteBase->CommonDraw();
+
 				//------パーティクル------
 
 				dxBasics->GetCommandList()->SetGraphicsRootSignature(particleRootSignature.Get()); // パーティクル用 RootSignature
@@ -1265,6 +1277,12 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 		audio->Finalize();
 		delete audio;
 		audio = nullptr;
+
+		delete sprite;
+		sprite = nullptr;
+
+		delete spriteBase;
+		spriteBase = nullptr;
 
 		delete keyInput;
 
