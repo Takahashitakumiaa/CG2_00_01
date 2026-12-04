@@ -1,11 +1,69 @@
 #pragma once
+#include <Windows.h>
+#include <wrl.h>
+#include <d3d12.h>
+#include "SpriteBase.h"
+#include "DirectXBasics.h"
+#include "MyMath.h"
+
+class SpriteBase;
+
 class Sprite
 {
 public:
 
-	void Initialize();
+	struct VertexData
+	{
+		Vector4 position;
+		Vector2 texcoord;
+		Vector3 normal;
+	};
+
+	struct Material
+	{
+		Vector4 color;
+		int32_t enableLighing;
+		float padding[3];
+		Matrix4x4 uvTransform;
+	};
+
+	struct TransformationMatrix
+	{
+		Matrix4x4 WVP;
+		Matrix4x4 World;
+	};
+
+	void Initialize(SpriteBase* spriteBase, D3D12_GPU_DESCRIPTOR_HANDLE textureSrvHandleGPU, D3D12_GPU_VIRTUAL_ADDRESS lightBufferAddress);
+
+	void Update();
+
+	void Draw();
 
 private:
 
+	SpriteBase* spriteBase_ = nullptr;
+	DirectXBasics* dxBasics_ = nullptr;
+
+	//バッファリソース
+	Microsoft::WRL::ComPtr <ID3D12Resource> vertexResource_;
+	Microsoft::WRL::ComPtr <ID3D12Resource> indexResource_; 
+	Microsoft::WRL::ComPtr <ID3D12Resource> materialResource_;
+	Microsoft::WRL::ComPtr <ID3D12Resource> transformationMatrixResource_;
+
+	//頂点リソースにデータを書き込む
+	VertexData* vertexData = nullptr;
+	//インデックスリソースにデータを書き込む
+	uint32_t* indexData = nullptr;
+	//バッファリソース内のデータを指すポイント
+	Material* materialData = nullptr;
+	//データを書き込む
+	TransformationMatrix* transformationMatrixData = nullptr;
+
+	//頂点バッファビューを生成する
+	D3D12_VERTEX_BUFFER_VIEW vertexBufferView;
+	D3D12_INDEX_BUFFER_VIEW indexBufferView;
+
+	D3D12_GPU_DESCRIPTOR_HANDLE textureSrvHandleGPU_{};
+	D3D12_GPU_VIRTUAL_ADDRESS lightBufferAddress_ = 0;
 };
 

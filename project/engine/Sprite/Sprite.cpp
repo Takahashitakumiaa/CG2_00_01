@@ -1,1 +1,104 @@
 #include "Sprite.h"
+#include "WindowsApp.h"
+
+using namespace Microsoft::WRL;
+
+void Sprite::Initialize(SpriteBase* spriteBase, D3D12_GPU_DESCRIPTOR_HANDLE textureSrvHandleGPU, D3D12_GPU_VIRTUAL_ADDRESS lightBufferAddress)
+{
+	//引数で受け取ってメンバ変数に記録する
+	this->spriteBase_ = spriteBase;
+	dxBasics_ = spriteBase_->GetDirectXBasics();
+	textureSrvHandleGPU_ = textureSrvHandleGPU;
+	lightBufferAddress_ = lightBufferAddress;
+
+	//頂点バッファビューを生成する
+	vertexResource_ = dxBasics_->CreateBufferResource(sizeof(VertexData) * 4);
+	//リソースの先頭のアドレスから使う
+	vertexBufferView.BufferLocation = vertexResource_->GetGPUVirtualAddress();
+	//使用するリソースのサイズは頂点３つ分のサイズ
+	vertexBufferView.SizeInBytes = sizeof(VertexData) * 4;
+	//１頂点あたりのサイズ
+	vertexBufferView.StrideInBytes = sizeof(VertexData);
+
+	vertexResource_->Map(0, nullptr, reinterpret_cast<void**>(&vertexData));
+
+	indexResource_ = dxBasics_->CreateBufferResource(sizeof(uint32_t) * 6);
+	//リソースの先端のアドレスから使う
+	indexBufferView.BufferLocation = indexResource_->GetGPUVirtualAddress();
+	//使用するリソースのサイズはインデックス6つ分のサイズ
+	indexBufferView.SizeInBytes = sizeof(uint32_t) * 6;
+	//インデックスはuint32_tとする
+	indexBufferView.Format = DXGI_FORMAT_R32_UINT;
+
+	indexResource_->Map(0, nullptr, reinterpret_cast<void**>(&indexData));
+
+	materialResource_ = dxBasics_->CreateBufferResource(sizeof(Material));
+	//書き込むためのアドレスを取得
+	materialResource_->Map(0, nullptr, reinterpret_cast<void**>(&materialData));
+	//今回は赤を書き込んでみる
+	materialData->color = Vector4(1.0f, 1.0f, 1.0f, 1.0f);
+	materialData->enableLighing = false;
+	materialData->uvTransform = MakeIdentity4x4();
+
+	transformationMatrixResource_ = dxBasics_->CreateBufferResource(sizeof(TransformationMatrix));
+	//書き込むためのアドレスを取得
+	transformationMatrixResource_->Map(0, nullptr, reinterpret_cast<void**>(&transformationMatrixData));
+	//単位行列を書き込んでいく
+	transformationMatrixData->WVP = MakeIdentity4x4();
+	transformationMatrixData->World = MakeIdentity4x4();
+}
+
+void Sprite::Update()
+{
+	//左下
+	vertexData[0].position = { 0.0f,360.0f,0.0f,1.0f };
+	vertexData[0].texcoord = { 0.0f,1.0f };
+	//左上
+	vertexData[1].position = { 0.0f,0.0f,0.0f,1.0f };
+	vertexData[1].texcoord = { 0.0f,0.0f };
+	//右下
+	vertexData[2].position = { 640.0f,360.5f,0.0f,1.0f };
+	vertexData[2].texcoord = { 1.0f,1.0f };
+	//右上
+	vertexData[3].position = { 640.0f,0.0f,0.0f,1.0f };
+	vertexData[3].texcoord = { 1.0f,0.0f };
+	
+	indexData[0] = 0;
+	indexData[1] = 1;
+	indexData[2] = 2;
+	indexData[3] = 1;
+	indexData[4] = 3;
+	indexData[5] = 2;
+
+	Transform transform{ {1.0f, 1.0f, 1.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f} };
+
+	Matrix4x4 worldMatrix = MakeAffineMatrix(transform.scale, transform.rotate, transform.translate);
+	Matrix4x4 viewMatrix = MakeIdentity4x4();
+	Matrix4x4 projectionMatrix = MakeOrthograhicMatrix(0.0f, 0.0f, float(WindowsApp::kClientWidth), float(WindowsApp::kClientHeight), 0.0f, 100.0f);
+
+	transformationMatrixData->WVP = Multiply(worldMatrix, Multiply(viewMatrix, projectionMatrix));
+	transformationMatrixData->World = worldMatrix;
+}
+
+void Sprite::Draw()
+{
+	ID3D12GraphicsCommandList* commandList = dxBasics_->GetCommandList();
+
+	// VertexBufferViewを設定
+	commandList->IASetVertexBuffers(0, 1, &vertexBufferView);
+	// IndexBufferViewを設定
+	commandList->IASetIndexBuffer(&indexBufferView);
+
+	// マテリアルCBufferの場所を設定
+	commandList->SetGraphicsRootConstantBufferView(0, materialResource_->GetGPUVirtualAddress());
+	// 座標変換行列CBufferの場所を設定
+	commandList->SetGraphicsRootConstantBufferView(1, transformationMatrixResource_->GetGPUVirtualAddress());
+
+	// SRVのDescriptorTableの先頭を設定
+	commandList->SetGraphicsRootDescriptorTable(2, textureSrvHandleGPU_);
+	// ライトCBufferの場所を設定
+	commandList->SetGraphicsRootConstantBufferView(3, lightBufferAddress_);
+
+	// 描画！（DrawCall/ドローコール）
+	commandList->DrawIndexedInstanced(6, 1, 0, 0, 0);
+}

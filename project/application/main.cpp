@@ -590,75 +590,75 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 		//四角形
 		//----------
 
-		Microsoft::WRL::ComPtr <ID3D12Resource> vertexResourceSprite = dxBasics->CreateBufferResource(sizeof(VertexData) * 4);
+		//Microsoft::WRL::ComPtr <ID3D12Resource> vertexResourceSprite = dxBasics->CreateBufferResource(sizeof(VertexData) * 4);
 
-		//頂点バッファビューを生成する
-		D3D12_VERTEX_BUFFER_VIEW vertexBufferViewSprite{};
-		//リソースの先頭のアドレスから使う
-		vertexBufferViewSprite.BufferLocation = vertexResourceSprite->GetGPUVirtualAddress();
-		//使用するリソースのサイズは頂点３つ分のサイズ
-		vertexBufferViewSprite.SizeInBytes = sizeof(VertexData) * 4;
-		//１頂点あたりのサイズ
-		vertexBufferViewSprite.StrideInBytes = sizeof(VertexData);
+		////頂点バッファビューを生成する
+		//D3D12_VERTEX_BUFFER_VIEW vertexBufferViewSprite{};
+		////リソースの先頭のアドレスから使う
+		//vertexBufferViewSprite.BufferLocation = vertexResourceSprite->GetGPUVirtualAddress();
+		////使用するリソースのサイズは頂点３つ分のサイズ
+		//vertexBufferViewSprite.SizeInBytes = sizeof(VertexData) * 4;
+		////１頂点あたりのサイズ
+		//vertexBufferViewSprite.StrideInBytes = sizeof(VertexData);
 
-		//頂点リソースにデータを書き込む
-		VertexData* vertexDataSprite = nullptr;
-		//書き込むためのアドレスを取得
-		vertexResourceSprite->Map(0, nullptr, reinterpret_cast<void**>(&vertexDataSprite));
-		//左下
-		vertexDataSprite[0].position = { 0.0f,360.0f,0.0f,1.0f };
-		vertexDataSprite[0].texcoord = { 0.0f,1.0f };
-		//左上
-		vertexDataSprite[1].position = { 0.0f,0.0f,0.0f,1.0f };
-		vertexDataSprite[1].texcoord = { 0.0f,0.0f };
-		//右下
-		vertexDataSprite[2].position = { 640.0f,360.5f,0.0f,1.0f };
-		vertexDataSprite[2].texcoord = { 1.0f,1.0f };
-		//右上
-		vertexDataSprite[3].position = { 640.0f,0.0f,0.0f,1.0f };
-		vertexDataSprite[3].texcoord = { 1.0f,0.0f };
+		////頂点リソースにデータを書き込む
+		//VertexData* vertexDataSprite = nullptr;
+		////書き込むためのアドレスを取得
+		//vertexResourceSprite->Map(0, nullptr, reinterpret_cast<void**>(&vertexDataSprite));
+		////左下
+		//vertexDataSprite[0].position = { 0.0f,360.0f,0.0f,1.0f };
+		//vertexDataSprite[0].texcoord = { 0.0f,1.0f };
+		////左上
+		//vertexDataSprite[1].position = { 0.0f,0.0f,0.0f,1.0f };
+		//vertexDataSprite[1].texcoord = { 0.0f,0.0f };
+		////右下
+		//vertexDataSprite[2].position = { 640.0f,360.5f,0.0f,1.0f };
+		//vertexDataSprite[2].texcoord = { 1.0f,1.0f };
+		////右上
+		//vertexDataSprite[3].position = { 640.0f,0.0f,0.0f,1.0f };
+		//vertexDataSprite[3].texcoord = { 1.0f,0.0f };
 
-		//Sprite用のtransformationMatrix用のリソースを作る。Matrix4x4　１つ分のサイズを用意する
-		Microsoft::WRL::ComPtr <ID3D12Resource> transformationMatrixResourceSprite = dxBasics->CreateBufferResource(sizeof(TransformationMatrix));
-		//データを書き込む
-		TransformationMatrix* transformationMatrixDataSprite = nullptr;
-		//書き込むためのアドレスを取得
-		transformationMatrixResourceSprite->Map(0, nullptr, reinterpret_cast<void**>(&transformationMatrixDataSprite));
-		//単位行列を書き込んでいく
-		transformationMatrixDataSprite->WVP = MakeIdentity4x4();
-		transformationMatrixDataSprite->World = MakeIdentity4x4();
+		////Sprite用のtransformationMatrix用のリソースを作る。Matrix4x4　１つ分のサイズを用意する
+		//Microsoft::WRL::ComPtr <ID3D12Resource> transformationMatrixResourceSprite = dxBasics->CreateBufferResource(sizeof(TransformationMatrix));
+		////データを書き込む
+		//TransformationMatrix* transformationMatrixDataSprite = nullptr;
+		////書き込むためのアドレスを取得
+		//transformationMatrixResourceSprite->Map(0, nullptr, reinterpret_cast<void**>(&transformationMatrixDataSprite));
+		////単位行列を書き込んでいく
+		//transformationMatrixDataSprite->WVP = MakeIdentity4x4();
+		//transformationMatrixDataSprite->World = MakeIdentity4x4();
 
-		//マテリアル用リソースを作る。今回はcolor１つ分のサイズを用意する
-		Microsoft::WRL::ComPtr <ID3D12Resource> materialResourceObj = dxBasics->CreateBufferResource(sizeof(Material));
-		//マテリアルにデータを読み込む
-		Material* materialDataObj = nullptr;
-		//書き込むためのアドレスを取得
-		materialResourceObj->Map(0, nullptr, reinterpret_cast<void**>(&materialDataObj));
-		//今回は赤を書き込んでみる
-		materialDataObj->color = Vector4(1.0f, 1.0f, 1.0f, 1.0f);
-		materialDataObj->enableLighing = true;
-		materialDataObj->uvTransform = MakeIdentity4x4();
+		////マテリアル用リソースを作る。今回はcolor１つ分のサイズを用意する
+		//Microsoft::WRL::ComPtr <ID3D12Resource> materialResourceObj = dxBasics->CreateBufferResource(sizeof(Material));
+		////マテリアルにデータを読み込む
+		//Material* materialDataObj = nullptr;
+		////書き込むためのアドレスを取得
+		//materialResourceObj->Map(0, nullptr, reinterpret_cast<void**>(&materialDataObj));
+		////今回は赤を書き込んでみる
+		//materialDataObj->color = Vector4(1.0f, 1.0f, 1.0f, 1.0f);
+		//materialDataObj->enableLighing = true;
+		//materialDataObj->uvTransform = MakeIdentity4x4();
 
-		//球体マテリアル用リソースを作る。今回はcolor１つ分のサイズを用意する
-		Microsoft::WRL::ComPtr <ID3D12Resource> materialResourceSphere = dxBasics->CreateBufferResource(sizeof(Material));
-		//マテリアルにデータを読み込む
-		Material* materialDataSphere = nullptr;
-		//書き込むためのアドレスを取得
-		materialResourceSphere->Map(0, nullptr, reinterpret_cast<void**>(&materialDataSphere));
-		//今回は赤を書き込んでみる
-		materialDataSphere->color = Vector4(1.0f, 1.0f, 1.0f, 1.0f);
-		materialDataSphere->enableLighing = true;
-		materialDataSphere->uvTransform = MakeIdentity4x4();
+		////球体マテリアル用リソースを作る。今回はcolor１つ分のサイズを用意する
+		//Microsoft::WRL::ComPtr <ID3D12Resource> materialResourceSphere = dxBasics->CreateBufferResource(sizeof(Material));
+		////マテリアルにデータを読み込む
+		//Material* materialDataSphere = nullptr;
+		////書き込むためのアドレスを取得
+		//materialResourceSphere->Map(0, nullptr, reinterpret_cast<void**>(&materialDataSphere));
+		////今回は赤を書き込んでみる
+		//materialDataSphere->color = Vector4(1.0f, 1.0f, 1.0f, 1.0f);
+		//materialDataSphere->enableLighing = true;
+		//materialDataSphere->uvTransform = MakeIdentity4x4();
 
-		//WVP用のリソースを作る。Matrix4x4　１つ分のサイズを用意する
-		Microsoft::WRL::ComPtr <ID3D12Resource> wvpResource = dxBasics->CreateBufferResource(sizeof(TransformationMatrix));
-		//データを書き込む
-		TransformationMatrix* wvpData = nullptr;
-		//書き込むためのアドレスを取得
-		wvpResource->Map(0, nullptr, reinterpret_cast<void**>(&wvpData));
-		//単位行列を書き込んでおく
-		wvpData->WVP = MakeIdentity4x4();
-		wvpData->World = MakeIdentity4x4();
+		////WVP用のリソースを作る。Matrix4x4　１つ分のサイズを用意する
+		//Microsoft::WRL::ComPtr <ID3D12Resource> wvpResource = dxBasics->CreateBufferResource(sizeof(TransformationMatrix));
+		////データを書き込む
+		//TransformationMatrix* wvpData = nullptr;
+		////書き込むためのアドレスを取得
+		//wvpResource->Map(0, nullptr, reinterpret_cast<void**>(&wvpData));
+		////単位行列を書き込んでおく
+		//wvpData->WVP = MakeIdentity4x4();
+		//wvpData->World = MakeIdentity4x4();
 
 		Transform transform{ {1.0f,1.0f,1.0f},{0.0f,0.0f,0.0f} ,{0.0f,0.0f,0.0f} };
 
@@ -782,6 +782,9 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 		// データを書き込むためのポインタ
 		DirectionalLight* directionalLightDataObj = nullptr;
 		directionalLightResourceObj->Map(0, nullptr, reinterpret_cast<void**>(&directionalLightDataObj));
+
+		Sprite* sprite = new Sprite();
+		sprite->Initialize(spriteBase, spriteSrvHandleGPU, directionalLightResourceObj->GetGPUVirtualAddress());
 
 		//ライトの初期値を設定する
 		directionalLightDataObj->color = Vector4(1.0f, 1.0f, 1.0f, 1.0f);        // 白い光
@@ -920,9 +923,6 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 
 		DebugCamera debugCamera;
 		debugCamera.Initialize();
-
-		/*Sprite* sprite = new Sprite();
-		sprite->Initialize();*/
 
 #pragma endregion
 #pragma region IMGUI
@@ -1154,6 +1154,8 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 					emitter.frequencyTime -= emitter.frequency;//余計に過ぎた時間も加味して頻度計算する
 				}
 
+				sprite->Update();
+
 				//描画前処理
 				dxBasics->PreDraw();
 
@@ -1175,8 +1177,6 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 				//描画(DrawCall/ドローコール)。３頂点で一つのインスタンス。インスタンスについては今後
 
 				dxBasics->GetCommandList()->DrawInstanced(UINT(modelData.vertices.size()), 1, 0, 0);
-
-				spriteBase->CommonDraw();
 
 				//------パーティクル------
 
@@ -1230,22 +1230,25 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 				//四角形
 				//-----------
 
-				dxBasics->GetCommandList()->SetGraphicsRootDescriptorTable(2, spriteSrvHandleGPU);
-				//Spriteの描画。
-				dxBasics->GetCommandList()->IASetVertexBuffers(0, 1, &vertexBufferViewSprite);//VBVを設定
+				spriteBase->CommonDraw();
+				sprite->Draw();
 
-				dxBasics->GetCommandList()->IASetIndexBuffer(&indexBufferViewSprite);//IBVを設定
+				//dxBasics->GetCommandList()->SetGraphicsRootDescriptorTable(2, spriteSrvHandleGPU);
+				////Spriteの描画。
+				//dxBasics->GetCommandList()->IASetVertexBuffers(0, 1, &vertexBufferViewSprite);//VBVを設定
 
-				//なんか入れろと
-				dxBasics->GetCommandList()->SetGraphicsRootConstantBufferView(0, materialResourceSprite->GetGPUVirtualAddress());
+				//dxBasics->GetCommandList()->IASetIndexBuffer(&indexBufferViewSprite);//IBVを設定
 
-				//TransformationMatrixCBufferの場所を設定
-				dxBasics->GetCommandList()->SetGraphicsRootConstantBufferView(1, transformationMatrixResourceSprite->GetGPUVirtualAddress());
-				//ライト
-				dxBasics->GetCommandList()->SetGraphicsRootConstantBufferView(3, directionalLightResourceObj->GetGPUVirtualAddress());
+				////なんか入れろと
+				//dxBasics->GetCommandList()->SetGraphicsRootConstantBufferView(0, materialResourceSprite->GetGPUVirtualAddress());
 
-				//描画(DrawCall/ドローコール)６個のインデックスを使用し１つのインスタンスを描画。その他は当面０で良い
-				dxBasics->GetCommandList()->DrawIndexedInstanced(6, 1, 0, 0, 0);
+				////TransformationMatrixCBufferの場所を設定
+				//dxBasics->GetCommandList()->SetGraphicsRootConstantBufferView(1, transformationMatrixResourceSprite->GetGPUVirtualAddress());
+				////ライト
+				//dxBasics->GetCommandList()->SetGraphicsRootConstantBufferView(3, directionalLightResourceObj->GetGPUVirtualAddress());
+
+				////描画(DrawCall/ドローコール)６個のインデックスを使用し１つのインスタンスを描画。その他は当面０で良い
+				//dxBasics->GetCommandList()->DrawIndexedInstanced(6, 1, 0, 0, 0);
 
 				Matrix4x4 uvTransformMatrix = MakeScaleMatrix(uvTransformSprite.scale);
 				uvTransformMatrix = Multiply(uvTransformMatrix, MakeRotateZMatrix(uvTransformSprite.rotate.z));
