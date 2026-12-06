@@ -801,9 +801,7 @@ TextureManager::GetInstance()->ReleaseIntermediateResources();
 			std::string texturePath = (i % 2 == 0) ? "resources/uvChecker.png" : "resources/monsterBall.png";
 			sprite->Initialize(spriteBase, texturePath, directionalLightResourceObj->GetGPUVirtualAddress());
 			// 重ならないように少しずつ位置をずらす（例：横に200pxずつ並べる）
-			sprite->SetPosition({ 100.0f + i * 200.0f, 200.0f });
-			// 見やすいサイズに変更（150x150ピクセル）
-			sprite->SetSize({ 150.0f, 150.0f });
+			sprite->SetPosition({ 0.0f + i * 200.0f, 0.0f });
 			sprites.push_back(sprite);
 		}
 	/*	Sprite* sprite = new Sprite();*/
