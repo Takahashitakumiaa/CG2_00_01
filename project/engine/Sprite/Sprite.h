@@ -115,4 +115,9 @@ private:
 	Vector2 textureLeftTop = { 0.0f,0.0f };
 	//テクスチャ切り出しサイズ
 	Vector2 textureSize = { 100.0f,100.0f };
+
+	////テクスチャ左上座標
+	//DirectX::XMFLOAT2 textureLeftTop_ = { 0.0,0.0f };
+	////テクスチャ切り出しサイズ
+	//DirectX::XMFLOAT2 textureSize_ = { 100.0f,100.0f };
 };
