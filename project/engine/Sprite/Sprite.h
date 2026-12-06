@@ -5,6 +5,7 @@
 #include "SpriteBase.h"
 #include "DirectXBasics.h"
 #include "MyMath.h"
+#include "TextureManager.h"
 
 class SpriteBase;
 
@@ -33,7 +34,7 @@ public:
 		Matrix4x4 World;
 	};
 
-	void Initialize(SpriteBase* spriteBase, D3D12_GPU_DESCRIPTOR_HANDLE textureSrvHandleGPU, D3D12_GPU_VIRTUAL_ADDRESS lightBufferAddress);
+	void Initialize(SpriteBase* spriteBase, std::string textureFilePath, D3D12_GPU_VIRTUAL_ADDRESS lightBufferAddress);
 
 	void Update();
 
@@ -49,6 +50,8 @@ public:
 	void SetRotation(float rotation) { this->rotation = rotation; }
 	void SetColor(const Vector4& color) { materialData->color = color; }
 	void SetSize(const Vector2& size) { this->size = size; }
+
+	void SetTexture(const std::string& textureFilePath);
 
 private:
 
@@ -74,12 +77,13 @@ private:
 	D3D12_VERTEX_BUFFER_VIEW vertexBufferView;
 	D3D12_INDEX_BUFFER_VIEW indexBufferView;
 
-	D3D12_GPU_DESCRIPTOR_HANDLE textureSrvHandleGPU_{};
 	D3D12_GPU_VIRTUAL_ADDRESS lightBufferAddress_ = 0;
 
 	Vector2 position = { 0.0f,0.0f };
 
 	float rotation = 0.0f;
 	Vector2 size = { 640.0f,360.0f };
-};
 
+	//テクスチャ番号
+	uint32_t textureIndex = 0;
+};

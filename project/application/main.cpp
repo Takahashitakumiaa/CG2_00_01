@@ -23,6 +23,7 @@
 #include "Sprite.h"
 #include "SpriteBase.h"
 #include "Audio.h"
+#include "TextureManager.h"
 #include <random>
 #include <numbers>
 
@@ -288,6 +289,9 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 		//DirectXの初期化
 		dxBasics = new DirectXBasics();
 		dxBasics->Initialize(windowsApp);
+
+		//テクスチャマネージャーの初期化
+		TextureManager::GetInstance()->Initialize(dxBasics);
 
 		SpriteBase* spriteBase = nullptr;
 		//スプライト共通部の初期化
@@ -678,11 +682,18 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 			{0.0f,0.0f,0.0f},
 		};*/
 
-		//Textureを読んで転送する
-		DirectX::ScratchImage mipImagesSprite = DirectXBasics::LoadTexture("resources/uvChecker.png");
-		const DirectX::TexMetadata& metadataSprite = mipImagesSprite.GetMetadata();
-		Microsoft::WRL::ComPtr<ID3D12Resource> textureResourceSprite = dxBasics->CreateTextureResource(metadataSprite);
-		Microsoft::WRL::ComPtr <ID3D12Resource> intermediateResourceSprite = dxBasics->UploadTextureData(textureResourceSprite, mipImagesSprite);
+		////Textureを読んで転送する
+		//DirectX::ScratchImage mipImagesSprite = DirectXBasics::LoadTexture("resources/uvChecker.png");
+		//const DirectX::TexMetadata& metadataSprite = mipImagesSprite.GetMetadata();
+		//Microsoft::WRL::ComPtr<ID3D12Resource> textureResourceSprite = dxBasics->CreateTextureResource(metadataSprite);
+		//Microsoft::WRL::ComPtr <ID3D12Resource> intermediateResourceSprite = dxBasics->UploadTextureData(textureResourceSprite, mipImagesSprite);
+
+TextureManager::GetInstance()->LoadTexture("resources/uvChecker.png");
+TextureManager::GetInstance()->LoadTexture("resources/monsterBall.png");
+
+dxBasics->ExecuteCommandList();
+
+TextureManager::GetInstance()->ReleaseIntermediateResources();
 
 		////OBJ用のTextureを読んで転送する
 		//DirectX::ScratchImage mipImagesObj = DirectXBasics::LoadTexture(modelData.material.textureFilePath);
@@ -702,12 +713,12 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 		//Microsoft::WRL::ComPtr<ID3D12Resource> textureResourceParticle = dxBasics->CreateTextureResource(metadataParticle);
 		//Microsoft::WRL::ComPtr<ID3D12Resource> intermediateResourceParticle = dxBasics->UploadTextureData(textureResourceParticle, mipImagesParticle);
 
-		//metDataを基にSRVの設定スプライト
-		D3D12_SHADER_RESOURCE_VIEW_DESC srvDesccSprite{};
-		srvDesccSprite.Format = metadataSprite.format;
-		srvDesccSprite.Shader4ComponentMapping = D3D12_DEFAULT_SHADER_4_COMPONENT_MAPPING;
-		srvDesccSprite.ViewDimension = D3D12_SRV_DIMENSION_TEXTURE2D;//2Dテクスチャ
-		srvDesccSprite.Texture2D.MipLevels = UINT(metadataSprite.mipLevels);
+		////metDataを基にSRVの設定スプライト
+		//D3D12_SHADER_RESOURCE_VIEW_DESC srvDesccSprite{};
+		//srvDesccSprite.Format = metadataSprite.format;
+		//srvDesccSprite.Shader4ComponentMapping = D3D12_DEFAULT_SHADER_4_COMPONENT_MAPPING;
+		//srvDesccSprite.ViewDimension = D3D12_SRV_DIMENSION_TEXTURE2D;//2Dテクスチャ
+		//srvDesccSprite.Texture2D.MipLevels = UINT(metadataSprite.mipLevels);
 
 		////metDataを基にSRVの設定OBJ
 		//D3D12_SHADER_RESOURCE_VIEW_DESC srvDesccObj{};
@@ -734,10 +745,10 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 		//const uint32_t desriptorSizeRTV = dxBasics->GetDevice()->GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_RTV);
 		//const uint32_t desriptorSizeDSV = dxBasics->GetDevice()->GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_DSV);
 
-		// 1枚目（uvChecker）は index 1 に配置（index 0 は ImGui 用）スプライト
-		D3D12_CPU_DESCRIPTOR_HANDLE spriteSrvHandleCPU = dxBasics->GetCPUDescriptorHandle(1);
-		D3D12_GPU_DESCRIPTOR_HANDLE spriteSrvHandleGPU = dxBasics->GetGPUDescriptorHandle(1);
-		dxBasics->GetDevice()->CreateShaderResourceView(textureResourceSprite.Get(), &srvDesccSprite, spriteSrvHandleCPU);
+		//// 1枚目（uvChecker）は index 1 に配置（index 0 は ImGui 用）スプライト
+		//D3D12_CPU_DESCRIPTOR_HANDLE spriteSrvHandleCPU = dxBasics->GetCPUDescriptorHandle(1);
+		//D3D12_GPU_DESCRIPTOR_HANDLE spriteSrvHandleGPU = dxBasics->GetGPUDescriptorHandle(1);
+		//dxBasics->GetDevice()->CreateShaderResourceView(textureResourceSprite.Get(), &srvDesccSprite, spriteSrvHandleCPU);
 
 		//// 2枚目（monsterBall）は index 2 に配置OBJ
 		//D3D12_CPU_DESCRIPTOR_HANDLE objSrvHandleCPU = dxBasics->GetCPUDescriptorHandle(2);
@@ -787,7 +798,8 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 		for (uint32_t i = 0; i < 5; i++)
 		{
 			Sprite* sprite = new Sprite;
-			sprite->Initialize(spriteBase, spriteSrvHandleGPU, directionalLightResourceObj->GetGPUVirtualAddress());
+			std::string texturePath = (i % 2 == 0) ? "resources/uvChecker.png" : "resources/monsterBall.png";
+			sprite->Initialize(spriteBase, texturePath, directionalLightResourceObj->GetGPUVirtualAddress());
 			// 重ならないように少しずつ位置をずらす（例：横に200pxずつ並べる）
 			sprite->SetPosition({ 100.0f + i * 200.0f, 200.0f });
 			// 見やすいサイズに変更（150x150ピクセル）
@@ -1318,6 +1330,9 @@ for (Sprite* sprite : sprites)
 
 		delete windowsApp;
 		windowsApp = nullptr;
+
+		//テクスチャマネージャーの終了
+		TextureManager::GetInstance()->Finalize();
 
 		delete dxBasics;
 	}

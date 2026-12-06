@@ -23,6 +23,9 @@ class DirectXBasics
 {
 public:
 
+	//最大SRV数(最大テクスチャ枚数)
+	static const uint32_t kMaxSRVCount;
+
 	//DirectX関連の初期化
 	void Initialize(WindowsApp* windowsApp);
 	//デバイスの初期化
@@ -55,6 +58,9 @@ public:
 	//描画後処理
 	void PostDraw();
 
+	// コマンドリストの実行と完了待ち
+	void ExecuteCommandList();
+
 	//デスクリプタヒープを生成する
 	Microsoft::WRL::ComPtr <ID3D12DescriptorHeap> CreateDescriptorHeap(D3D12_DESCRIPTOR_HEAP_TYPE heapType, UINT numDescriptors, bool shaderVisible);
 
@@ -74,9 +80,6 @@ public:
 	//テクスチャデータの転送
 	//[[nodiscard]]//属性
 	Microsoft::WRL::ComPtr <ID3D12Resource> UploadTextureData(const Microsoft::WRL::ComPtr <ID3D12Resource>& texture, const DirectX::ScratchImage& mipImages);
-
-	//テクスチャファイルの読み込み
-	static DirectX::ScratchImage LoadTexture(const std::string& filePath);
 
 	//指定番号のCPUデスクリプタハンドルを取得する
 	D3D12_CPU_DESCRIPTOR_HANDLE GetCPUDescriptorHandle(uint32_t index);

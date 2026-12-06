@@ -80,7 +80,7 @@
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
       <TreatWarningAsError>true</TreatWarningAsError>
-      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)engine\base;$(ProjectDir)engine\input;$(ProjectDir)engine\math;$(ProjectDir)engine\utility;$(ProjectDir)application\;$(ProjectDir)application\camera;$(ProjectDir)resources\shaders;$(ProjectDir)engine\Audio;$(ProjectDir)engine\Sprite;$(ProjectDir)engine\SpriteBase;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)engine\base;$(ProjectDir)engine\input;$(ProjectDir)engine\math;$(ProjectDir)engine\utility;$(ProjectDir)application\;$(ProjectDir)application\camera;$(ProjectDir)resources\shaders;$(ProjectDir)engine\Audio;$(ProjectDir)engine\Sprite;$(ProjectDir)engine\SpriteBase;$(ProjectDir)engine\Texture;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
@@ -108,7 +108,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
-      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)engine\base;$(ProjectDir)engine\input;$(ProjectDir)engine\math;$(ProjectDir)engine\utility;$(ProjectDir)application\;$(ProjectDir)application\camera;$(ProjectDir)resources\shaders;$(ProjectDir)engine\Audio;$(ProjectDir)engine\Sprite;$(ProjectDir)engine\SpriteBase;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)engine\base;$(ProjectDir)engine\input;$(ProjectDir)engine\math;$(ProjectDir)engine\utility;$(ProjectDir)application\;$(ProjectDir)application\camera;$(ProjectDir)resources\shaders;$(ProjectDir)engine\Audio;$(ProjectDir)engine\Sprite;$(ProjectDir)engine\SpriteBase;$(ProjectDir)engine\Texture;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
@@ -136,7 +136,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
       <Optimization>Disabled</Optimization>
       <WholeProgramOptimization>false</WholeProgramOptimization>
-      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)engine\base;$(ProjectDir)engine\input;$(ProjectDir)engine\math;$(ProjectDir)engine\utility;$(ProjectDir)application\;$(ProjectDir)application\camera;$(ProjectDir)resources\shaders;$(ProjectDir)engine\Audio;$(ProjectDir)engine\Sprite;$(ProjectDir)engine\SpriteBase;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)engine\base;$(ProjectDir)engine\input;$(ProjectDir)engine\math;$(ProjectDir)engine\utility;$(ProjectDir)application\;$(ProjectDir)application\camera;$(ProjectDir)resources\shaders;$(ProjectDir)engine\Audio;$(ProjectDir)engine\Sprite;$(ProjectDir)engine\SpriteBase;$(ProjectDir)engine\Texture;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
@@ -198,6 +198,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="engine\base\WindowsApp.cpp" />
     <ClCompile Include="engine\Sprite\Sprite.cpp" />
     <ClCompile Include="engine\Sprite\SpriteBase.cpp" />
+    <ClCompile Include="engine\Texture\TextureManager.cpp" />
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="resources\shaders\Object3d.PS.hlsl">
@@ -253,6 +254,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="engine\base\WindowsApp.h" />
     <ClInclude Include="engine\Sprite\Sprite.h" />
     <ClInclude Include="engine\Sprite\SpriteBase.h" />
+    <ClInclude Include="engine\Texture\TextureManager.h" />
   </ItemGroup>
   <ItemGroup>
     <Text Include="externals\imgui\LICENSE.txt" />

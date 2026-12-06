@@ -3,12 +3,11 @@
 
 using namespace Microsoft::WRL;
 
-void Sprite::Initialize(SpriteBase* spriteBase, D3D12_GPU_DESCRIPTOR_HANDLE textureSrvHandleGPU, D3D12_GPU_VIRTUAL_ADDRESS lightBufferAddress)
+void Sprite::Initialize(SpriteBase* spriteBase, std::string textureFilePath, D3D12_GPU_VIRTUAL_ADDRESS lightBufferAddress)
 {
 	//引数で受け取ってメンバ変数に記録する
 	this->spriteBase_ = spriteBase;
 	dxBasics_ = spriteBase_->GetDirectXBasics();
-	textureSrvHandleGPU_ = textureSrvHandleGPU;
 	lightBufferAddress_ = lightBufferAddress;
 
 	//頂点バッファビューを生成する
@@ -46,6 +45,7 @@ void Sprite::Initialize(SpriteBase* spriteBase, D3D12_GPU_DESCRIPTOR_HANDLE text
 	//単位行列を書き込んでいく
 	transformationMatrixData->WVP = MakeIdentity4x4();
 	transformationMatrixData->World = MakeIdentity4x4();
+	textureIndex = TextureManager::GetInstance()->GetTextureIndexByFilePath(textureFilePath);
 }
 
 void Sprite::Update()
@@ -103,10 +103,15 @@ void Sprite::Draw()
 	commandList->SetGraphicsRootConstantBufferView(1, transformationMatrixResource_->GetGPUVirtualAddress());
 
 	// SRVのDescriptorTableの先頭を設定
-	commandList->SetGraphicsRootDescriptorTable(2, textureSrvHandleGPU_);
+	commandList->SetGraphicsRootDescriptorTable(2, TextureManager::GetInstance()->GetSrvHandleGPU(textureIndex));
 	// ライトCBufferの場所を設定
 	commandList->SetGraphicsRootConstantBufferView(3, lightBufferAddress_);
 
 	// 描画！（DrawCall/ドローコール）
 	commandList->DrawIndexedInstanced(6, 1, 0, 0, 0);
+}
+
+void Sprite::SetTexture(const std::string& textureFilePath)
+{
+	textureIndex = TextureManager::GetInstance()->GetTextureIndexByFilePath(textureFilePath);
 }
