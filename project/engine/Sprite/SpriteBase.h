@@ -14,8 +14,6 @@ public:
 
 	DirectXBasics* GetDirectXBasics()const { return dxBasics_; }
 
-	/*ID3D12Resource* GetTextureBuffer(uint32_t index)const { return textureBuffers_[index].Get(); }*/
-
 private:
 
 	//RootSignature作成

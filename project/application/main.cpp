@@ -24,6 +24,8 @@
 #include "SpriteBase.h"
 #include "Audio.h"
 #include "TextureManager.h"
+#include "Object3dBase.h"
+#include "Object3d.h"
 #include <random>
 #include <numbers>
 
@@ -297,6 +299,11 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 		//スプライト共通部の初期化
 		spriteBase = new SpriteBase;
 		spriteBase->Initialize(dxBasics);
+
+		Object3dBase* object3dBase = nullptr;
+		//3Dオブジェクト共通部の初期化
+		object3dBase = new Object3dBase;
+		object3dBase->Initialize(dxBasics);
 
 		////RootSignature作成
 		//D3D12_ROOT_SIGNATURE_DESC descriptionRootSignature{};
@@ -845,6 +852,9 @@ TextureManager::GetInstance()->ReleaseIntermediateResources();
 		//indexDataSprite[4] = 3;
 		//indexDataSprite[5] = 2;
 
+		Object3d* object3d = new Object3d();
+		object3d->Initialize();
+
 		////-------------
 		////球
 		////-------------
@@ -1252,6 +1262,8 @@ for (Sprite* sprite : sprites)
 				///*commandList->DrawInstanced(kVertexCountSphere, 1, 0, 0);*/
 				//dxBasics->GetCommandList()->DrawIndexedInstanced(kIndexCountSphere, 1, 0, 0, 0);
 
+				object3dBase->CommonDraw();
+
 				//-----------
 				//四角形
 				//-----------
@@ -1311,8 +1323,12 @@ for (Sprite* sprite : sprites)
 		delete audio;
 		audio = nullptr;
 
-		/*delete sprite;
-		sprite = nullptr;*/
+		delete object3d;
+		object3d = nullptr;
+
+		delete object3dBase;
+		object3dBase = nullptr;
+	
 		for (Sprite* sprite : sprites)
 		{
 			delete sprite;
