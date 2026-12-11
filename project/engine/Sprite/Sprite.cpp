@@ -48,33 +48,10 @@ void Sprite::Initialize(SpriteBase* spriteBase, std::string textureFilePath, D3D
 	textureIndex = TextureManager::GetInstance()->GetTextureIndexByFilePath(textureFilePath);
 
 	AdjustTextureSize();
-
-	////テクスチャサイズのイメージに合わせる
-	//if (textureIndex != UINT32_MAX)
-	//{
-	//	textureIndex_ = textureIndex;
-	//	//テクスチャサイズをスプライトのサイズに適用
-	//	size_ = textureSize_;
-	//}
 }
 
 void Sprite::Update()
 {
-	//ID3D12Resource* textureBuffer = spriteBase_->GetTextureBuffer(textureIndex_);
-	////
-	//if (textureBuffer)
-	//{
-	//	//
-	//	D3D12_RESOURCE_DESC resDesc = textureBuffer->GetDesc();
-
-	//	float tex_left = textureLeftTop_.x / resDesc.Width;
-	//	float tex_right = (textureLeftTop_.x+textureSize_.x) / resDesc.Width;
-	//	float tex_top = textureLeftTop_.y / resDesc.Height;
-	//	float tex_bottom = (textureLeftTop_.y + textureSize_.y) / resDesc.Height;
-	//	//UV
-	//	vertices_[LB].uv
-	//}
-
 	float left = 0.0f - anchorPoint.x;
 	float right = 1.0f - anchorPoint.x;
 	float top = 0.0f - anchorPoint.y;
@@ -169,12 +146,6 @@ void Sprite::SetTexture(const std::string& textureFilePath)
 
 void Sprite::AdjustTextureSize()
 {
-	//ID3D12Resource* textureBuffer = spriteBase_->GetTextureBuffer(textureIndex_);
-	//assert(textureBuffer);
-
-	////テクスチャ情報取得
-	//D3D12_RESOURCE_DESC recDecs = textureBuffer->GetDesc();
-
 	//テクスチャメタデータを取得
 	const DirectX::TexMetadata& metadata = TextureManager::GetInstance()->GetMetaData(textureIndex);
 
