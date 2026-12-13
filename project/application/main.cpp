@@ -305,6 +305,10 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 		object3dBase = new Object3dBase;
 		object3dBase->Initialize(dxBasics);
 
+		ModelBase* modelBase = nullptr;
+		modelBase = new ModelBase;
+		modelBase->Initialize(dxBasics);
+
 		////RootSignature作成
 		//D3D12_ROOT_SIGNATURE_DESC descriptionRootSignature{};
 		//descriptionRootSignature.Flags = D3D12_ROOT_SIGNATURE_FLAG_ALLOW_INPUT_ASSEMBLER_INPUT_LAYOUT;
@@ -695,15 +699,31 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 		//Microsoft::WRL::ComPtr<ID3D12Resource> textureResourceSprite = dxBasics->CreateTextureResource(metadataSprite);
 		//Microsoft::WRL::ComPtr <ID3D12Resource> intermediateResourceSprite = dxBasics->UploadTextureData(textureResourceSprite, mipImagesSprite);
 
-TextureManager::GetInstance()->LoadTexture("resources/uvChecker.png");
-TextureManager::GetInstance()->LoadTexture("resources/monsterBall.png");
+		TextureManager::GetInstance()->LoadTexture("resources/uvChecker.png");
+		TextureManager::GetInstance()->LoadTexture("resources/monsterBall.png");
 
-		Object3d* object3d = new Object3d();
+		Model* model = new Model();
+		model->Initialize(modelBase);
+
+		/*Object3d* object3d = new Object3d();
 		object3d->Initialize(object3dBase);
+		object3d->SetModel(model);*/
 
-dxBasics->ExecuteCommandList();
+		// 1つ目のオブジェクト（左側に配置）
+		Object3d* object3d_1 = new Object3d();
+		object3d_1->Initialize(object3dBase);
+		object3d_1->SetModel(model);
+		object3d_1->SetTranslate({ -2.0f, 0.0f, 0.0f });
 
-TextureManager::GetInstance()->ReleaseIntermediateResources();
+		// 2つ目のオブジェクト（右側に配置）
+		Object3d* object3d_2 = new Object3d();
+		object3d_2->Initialize(object3dBase);
+		object3d_2->SetModel(model);
+		object3d_2->SetTranslate({ 2.0f, 0.0f, 0.0f });
+
+		dxBasics->ExecuteCommandList();
+
+		TextureManager::GetInstance()->ReleaseIntermediateResources();
 
 		////OBJ用のTextureを読んで転送する
 		//DirectX::ScratchImage mipImagesObj = DirectXBasics::LoadTexture(modelData.material.textureFilePath);
@@ -814,10 +834,10 @@ TextureManager::GetInstance()->ReleaseIntermediateResources();
 			sprite->SetPosition({ 0.0f, 0.0f });
 			sprites.push_back(sprite);
 		}
-	/*	Sprite* sprite = new Sprite();*/
-		/*sprite->Initialize(spriteBase, spriteSrvHandleGPU, directionalLightResourceObj->GetGPUVirtualAddress());*/
+		/*	Sprite* sprite = new Sprite();*/
+			/*sprite->Initialize(spriteBase, spriteSrvHandleGPU, directionalLightResourceObj->GetGPUVirtualAddress());*/
 
-		//ライトの初期値を設定する
+			//ライトの初期値を設定する
 		directionalLightDataObj->color = Vector4(1.0f, 1.0f, 1.0f, 1.0f);        // 白い光
 		Vector3 lightDirObj = { 1.0f, -1.0f, 1.0f }; // 斜め下を向く光の例
 		directionalLightDataObj->direction = Normalize(lightDirObj);  // 真上から真下へ照らす
@@ -1185,12 +1205,23 @@ TextureManager::GetInstance()->ReleaseIntermediateResources();
 				//	emitter.frequencyTime -= emitter.frequency;//余計に過ぎた時間も加味して頻度計算する
 				//}
 
-for (Sprite* sprite : sprites)
-{
-	sprite->Update();
-}
+				for (Sprite* sprite : sprites)
+				{
+					sprite->Update();
+				}
 
-object3d->Update();
+				/*object3d->Update();*/
+				// 1つ目をY軸回転（時計回り）
+				Vector3 rotate1 = object3d_1->GetRotate();
+				rotate1.y += 0.02f;
+				object3d_1->SetRotate(rotate1);
+				object3d_1->Update();
+
+				// 2つ目を逆方向にY軸回転（反時計回り）
+				Vector3 rotate2 = object3d_2->GetRotate();
+				rotate2.y -= 0.02f;
+				object3d_2->SetRotate(rotate2);
+				object3d_2->Update();
 				/*sprite->Update();*/
 
 				//描画前処理
@@ -1264,7 +1295,9 @@ object3d->Update();
 				//dxBasics->GetCommandList()->DrawIndexedInstanced(kIndexCountSphere, 1, 0, 0, 0);
 
 				object3dBase->CommonDraw();
-				object3d->Draw();
+				/*object3d->Draw();*/
+				object3d_1->Draw();
+				object3d_2->Draw();
 
 				//-----------
 				//四角形
@@ -1325,12 +1358,23 @@ object3d->Update();
 		delete audio;
 		audio = nullptr;
 
-		delete object3d;
-		object3d = nullptr;
+		delete model;
+		model = nullptr;
+
+		delete modelBase;
+		modelBase = nullptr;
+
+		/*delete object3d;
+		object3d = nullptr;*/
+		delete object3d_1;
+		object3d_1 = nullptr;
+
+		delete object3d_2;
+		object3d_2 = nullptr;
 
 		delete object3dBase;
 		object3dBase = nullptr;
-	
+
 		for (Sprite* sprite : sprites)
 		{
 			delete sprite;

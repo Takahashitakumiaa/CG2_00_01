@@ -6,6 +6,7 @@
 #include "MyMath.h"
 #include "TextureManager.h"
 #include "WindowsApp.h"
+#include "Model.h"
 
 class Object3dBase;
 
@@ -13,33 +14,6 @@ class Object3dBase;
 class Object3d
 {
 public:
-
-	struct VertexData
-	{
-		Vector4 position;
-		Vector2 texcoord;
-		Vector3 normal;
-	};
-
-	struct MaterialData
-	{
-		std::string textureFilePath;
-		uint32_t textureIndex = 0;
-	};
-
-	struct ModelData
-	{
-		std::vector<VertexData> vertices;
-		MaterialData material;
-	};
-
-	struct Material
-	{
-		Vector4 color;
-		int32_t enableLighing;
-		float padding[3];
-		Matrix4x4 uvTransform;
-	};
 
 	struct TransformationMatrix
 	{
@@ -54,35 +28,30 @@ public:
 		float intensity;//輝度
 	};
 
-
 	void Initialize(Object3dBase* objectBase);
 
 	void Update();
 
 	void Draw();
 
-	//.mtlファイルの読み取り
-	static MaterialData LoadMaterialTemplateFile(const std::string& directoryPath, const std::string& filename);
+	//setter
+	void SetModel(Model* model) { this->model_ = model; }
 
-	//.objファイルの読み取り
-	static ModelData LoadObjFile(const std::string& directoryPath, const std::string& filename);
+	void SetScale(const Vector3& scale) { this->transform.scale = scale; }
+	void SetRotate(const Vector3& rotate) { this->transform.rotate = rotate;
+	}
+	void SetTranslate(const Vector3& textureSize) { this->transform.translate = textureSize; }
+
+	//getter
+	const Vector3& GetScale()const { return transform.scale; }
+	const Vector3& GetRotate() const { return transform.rotate; }
+	const Vector3& GetTranslate()const { return transform.translate; }
 
 private:
 
 	Object3dBase* objectBase_ = nullptr;
 	DirectXBasics* dxBasics_ = nullptr;
-
-	ModelData modelData;
-
-	Microsoft::WRL::ComPtr <ID3D12Resource> vertexResource_;
-	//頂点リソースにデータを書き込む
-	VertexData* vertexData = nullptr;
-	//頂点バッファビューを生成する
-	D3D12_VERTEX_BUFFER_VIEW vertexBufferView;
-
-	Microsoft::WRL::ComPtr <ID3D12Resource>materialResource_;
-	//バッファリソース内のデータを指すポインタ
-	Material* materialData = nullptr;
+	Model* model_ = nullptr;
 
 	//バッファリソース
 	Microsoft::WRL::ComPtr <ID3D12Resource> transformationMatrixResource_;
@@ -94,6 +63,6 @@ private:
 	//バッファリソース内のデータを指すポインタ
 	DirectionalLight* directionalLightData = nullptr;
 
-	Transform transform;
-	Transform cameraTransform;
+	Transform transform{};
+	Transform cameraTransform{};
 };

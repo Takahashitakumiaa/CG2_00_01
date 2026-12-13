@@ -201,6 +201,8 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="engine\Texture\TextureManager.cpp" />
     <ClCompile Include="engine\Object\Object3dBase.cpp" />
     <ClCompile Include="engine\Object\Object3d.cpp" />
+    <ClCompile Include="Model.cpp" />
+    <ClCompile Include="ModelBase.cpp" />
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="resources\shaders\Object3d.PS.hlsl">
@@ -259,6 +261,8 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="engine\Texture\TextureManager.h" />
     <ClInclude Include="engine\Object\Object3dBase.h" />
     <ClInclude Include="engine\Object\Object3d.h" />
+    <ClInclude Include="Model.h" />
+    <ClInclude Include="ModelBase.h" />
   </ItemGroup>
   <ItemGroup>
     <Text Include="externals\imgui\LICENSE.txt" />

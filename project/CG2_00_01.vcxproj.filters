@@ -52,6 +52,9 @@
     <Filter Include="ソース ファイル\engine\Object">
       <UniqueIdentifier>{acdc65bc-9270-4940-bea8-582c205a865d}</UniqueIdentifier>
     </Filter>
+    <Filter Include="ソース ファイル\engine\Model">
+      <UniqueIdentifier>{cb4a2da1-cd44-4fe8-a5ca-d44f31aa9525}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="externals\imgui\imgui.cpp">
@@ -119,6 +122,12 @@
     </ClCompile>
     <ClCompile Include="engine\Object\Object3d.cpp">
       <Filter>ソース ファイル\engine\Object</Filter>
+    </ClCompile>
+    <ClCompile Include="Model.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="ModelBase.cpp">
+      <Filter>ソース ファイル</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -201,6 +210,12 @@
     </ClInclude>
     <ClInclude Include="engine\Object\Object3d.h">
       <Filter>ソース ファイル\engine\Object</Filter>
+    </ClInclude>
+    <ClInclude Include="Model.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="ModelBase.h">
+      <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

@@ -2,7 +2,6 @@
 
 using namespace Microsoft::WRL;
 
-
 void Object3dBase::Initialize(DirectXBasics* dxBasics)
 {
 	dxBasics_ = dxBasics;
