@@ -26,6 +26,7 @@
 #include "TextureManager.h"
 #include "Object3dBase.h"
 #include "Object3d.h"
+#include "ModelManager.h"
 #include <random>
 #include <numbers>
 
@@ -305,9 +306,9 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 		object3dBase = new Object3dBase;
 		object3dBase->Initialize(dxBasics);
 
-		ModelBase* modelBase = nullptr;
+		/*ModelBase* modelBase = nullptr;
 		modelBase = new ModelBase;
-		modelBase->Initialize(dxBasics);
+		modelBase->Initialize(dxBasics);*/
 
 		////RootSignature作成
 		//D3D12_ROOT_SIGNATURE_DESC descriptionRootSignature{};
@@ -702,8 +703,12 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 		TextureManager::GetInstance()->LoadTexture("resources/uvChecker.png");
 		TextureManager::GetInstance()->LoadTexture("resources/monsterBall.png");
 
-		Model* model = new Model();
-		model->Initialize(modelBase);
+		/*Model* model = new Model();
+		model->Initialize(modelBase);*/
+		
+		ModelManager::GetInstance()->Initialize(dxBasics);
+		ModelManager::GetInstance()->LoadModel("plane.obj");
+		ModelManager::GetInstance()->LoadModel("axis.obj");
 
 		/*Object3d* object3d = new Object3d();
 		object3d->Initialize(object3dBase);
@@ -712,13 +717,13 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 		// 1つ目のオブジェクト（左側に配置）
 		Object3d* object3d_1 = new Object3d();
 		object3d_1->Initialize(object3dBase);
-		object3d_1->SetModel(model);
+		object3d_1->SetModel("axis.obj");
 		object3d_1->SetTranslate({ -2.0f, 0.0f, 0.0f });
 
 		// 2つ目のオブジェクト（右側に配置）
 		Object3d* object3d_2 = new Object3d();
 		object3d_2->Initialize(object3dBase);
-		object3d_2->SetModel(model);
+		object3d_2->SetModel("plane.obj");
 		object3d_2->SetTranslate({ 2.0f, 0.0f, 0.0f });
 
 		dxBasics->ExecuteCommandList();
@@ -1358,11 +1363,11 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 		delete audio;
 		audio = nullptr;
 
-		delete model;
+		/*delete model;
 		model = nullptr;
 
 		delete modelBase;
-		modelBase = nullptr;
+		modelBase = nullptr;*/
 
 		/*delete object3d;
 		object3d = nullptr;*/
@@ -1391,6 +1396,8 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 		delete windowsApp;
 		windowsApp = nullptr;
 
+		//3Dモデルマネージャーの終了
+		ModelManager::GetInstance()->Finalize();
 		//テクスチャマネージャーの終了
 		TextureManager::GetInstance()->Finalize();
 

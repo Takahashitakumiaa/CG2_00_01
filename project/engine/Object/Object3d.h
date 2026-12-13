@@ -7,6 +7,7 @@
 #include "TextureManager.h"
 #include "WindowsApp.h"
 #include "Model.h"
+#include "ModelManager.h"
 
 class Object3dBase;
 
@@ -36,6 +37,7 @@ public:
 
 	//setter
 	void SetModel(Model* model) { this->model_ = model; }
+	void SetModel(const std::string& filePath);
 
 	void SetScale(const Vector3& scale) { this->transform.scale = scale; }
 	void SetRotate(const Vector3& rotate) { this->transform.rotate = rotate;

@@ -3,14 +3,14 @@
 #include <sstream>
 #include <cassert>
 
-void Model::Initialize(ModelBase* modelBase)
+void Model::Initialize(ModelBase* modelBase, const std::string& directorypath, const std::string& filename)
 {
 	//引数で受け取ってメンバ変数に記録する
 	this->modelBase = modelBase;
 	dxBasics_ = modelBase->GetDxBase();
 
 	//モデル読み取り
-	modelData = LoadObjFile("resources", "plane.obj");
+	modelData = LoadObjFile(directorypath, filename);
 
 	//頂点バッファビューを生成する
 	vertexResource_ = dxBasics_->CreateBufferResource(sizeof(VertexData) * modelData.vertices.size());
