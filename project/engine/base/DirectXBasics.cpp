@@ -1,6 +1,27 @@
 #include "DirectXBasics.h"
 #include <cassert>
 #include <format>
+#include <dxgi.h>
+#include <dxgi1_2.h>
+#include <dxgi1_6.h>
+#include <dxgiformat.h>
+#include <d3d12.h>
+#include <d3d12sdklayers.h>
+#include <d3dcommon.h>
+#include <dxcapi.h>
+#include <Windows.h>
+#include <wrl/client.h>
+#include <chrono>
+#include <cstdint>
+#include <cstdlib>
+#include <string>
+#include <thread>
+#include <vector>
+#include "WindowsApp.h"
+#include <Logger.h>
+#include <StringUtility.h>
+#include <externals/DirectXTex/d3dx12.h>
+#include <externals/DirectXTex/DirectXTex.h>
 
 #pragma comment(lib,"d3d12.lib")
 #pragma comment(lib,"dxgi.lib")
@@ -303,12 +324,22 @@ void DirectXBasics::ImGuiInitialize()
 	ImGui::CreateContext();
 	ImGui::StyleColorsDark();
 	ImGui_ImplWin32_Init(windowsApp->GetHwnd());
-	ImGui_ImplDX12_Init(device.Get(),
+	/*ImGui_ImplDX12_Init(device.Get(),
 		2,
 		DXGI_FORMAT_R8G8B8A8_UNORM_SRGB,
 		srvDescriptorHeap.Get(),
 		srvDescriptorHeap->GetCPUDescriptorHandleForHeapStart(),
-		srvDescriptorHeap->GetGPUDescriptorHandleForHeapStart());
+		srvDescriptorHeap->GetGPUDescriptorHandleForHeapStart());*/
+	ImGui_ImplDX12_InitInfo init_info = {};
+	init_info.Device = device.Get();
+	init_info.CommandQueue = commandQueue.Get();
+	init_info.NumFramesInFlight = 2;
+	init_info.RTVFormat = DXGI_FORMAT_R8G8B8A8_UNORM_SRGB;
+	init_info.DSVFormat = DXGI_FORMAT_D24_UNORM_S8_UINT;
+	init_info.SrvDescriptorHeap = srvDescriptorHeap.Get();
+	init_info.LegacySingleSrvCpuDescriptor = srvDescriptorHeap->GetCPUDescriptorHandleForHeapStart();
+	init_info.LegacySingleSrvGpuDescriptor = srvDescriptorHeap->GetGPUDescriptorHandleForHeapStart();
+	ImGui_ImplDX12_Init(&init_info);
 	ImGuiIO& io = ImGui::GetIO();
 	io.Fonts->Build();
 #endif // USE_IMGUI

@@ -36,7 +36,7 @@ public:
 		Matrix4x4 uvTransform;
 	};
 
-	void Initialize(ModelBase* modelBase,const std::string& directorypath,const std::string& filename);
+	void Initialize(ModelBase* modelBase, const std::string& directorypath, const std::string& filename);
 
 	void Draw();
 

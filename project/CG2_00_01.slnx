@@ -5,11 +5,17 @@
     <BuildType Name="Release" />
     <Platform Name="x64" />
   </Configurations>
-  <Folder Name="/externals/" />
+  <Folder Name="/externals/">
+    <Project Path="externals/DirectXTex/DirectXTex_Desktop_2022_Win10.vcxproj" Id="371b9fa9-4c90-4ac6-a123-aced756d6c77" />
+  </Folder>
   <Folder Name="/ソリューション項目/">
     <File Path=".editorconfig" />
     <File Path="exclusion.dic" />
   </Folder>
-  <Project Path="CG2_00_01.vcxproj" Id="eb380a84-86db-447b-9500-a98a47da89e0" />
-  <Project Path="externals/DirectXTex/DirectXTex_Desktop_2022_Win10.vcxproj" Id="371b9fa9-4c90-4ac6-a123-aced756d6c77" />
+  <Project Path="CG2_00_01.vcxproj" Id="eb380a84-86db-447b-9500-a98a47da89e0">
+    <BuildDependency Project="externals/imgui/imgui.vcxproj" />
+  </Project>
+  <Project Path="externals/imgui/imgui.vcxproj" Id="5088be85-032b-4c20-94ab-56ce9cb13247">
+    <BuildType Solution="Development|*" Project="Release" />
+  </Project>
 </Solution>
