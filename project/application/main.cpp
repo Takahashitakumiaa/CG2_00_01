@@ -15,7 +15,7 @@
 #include <sstream>
 #define DIRECTINPUT_VERSION       0x0800//DirectInputのバージョン指定
 #include <dinput.h>
-#include "keyInput.h"
+#include "KeyInput.h"
 #include "DebugCamera.h"
 #include "WindowsApp.h"
 #include "DirectXBasics.h"
@@ -676,7 +676,7 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 		//wvpData->WVP = MakeIdentity4x4();
 		//wvpData->World = MakeIdentity4x4();
 
-		/*Transform transform{ {1.0f,1.0f,1.0f},{0.0f,0.0f,0.0f} ,{0.0f,0.0f,0.0f} };
+		Transform transform{ {1.0f,1.0f,1.0f},{0.0f,0.0f,0.0f} ,{0.0f,0.0f,0.0f} };
 
 		Transform transformSprite{ {1.0f,1.0f,1.0f},{0.0f,0.0f,0.0f} ,{0.0f,0.0f,0.0f} };
 
@@ -692,7 +692,7 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 			{1.0f,1.0f,1.0f},
 			{0.0f,0.0f,0.0f},
 			{0.0f,0.0f,0.0f},
-		};*/
+		};
 
 		////Textureを読んで転送する
 		//DirectX::ScratchImage mipImagesSprite = DirectXBasics::LoadTexture("resources/uvChecker.png");
@@ -1004,12 +1004,12 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 
 				keyInput->Update();
 
-				/*if (keyInput->TriggerKey(DIK_RETURN))
+				if (keyInput->TriggerKey(DIK_RETURN))
 				{
 					debugCamera.SetActive(!debugCamera.IsActive());
 				}
 
-				debugCamera.Update(*keyInput);*/
+				debugCamera.Update(*keyInput);
 
 #ifdef USE_IMGUI
 				ImGui_ImplDX12_NewFrame();
@@ -1083,24 +1083,24 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 
 #pragma region 三角形の処理
 
-				//Matrix4x4 viewMatrix;
-				//Matrix4x4 projectionMatrix;
-				//Matrix4x4 cameraWorld;
+				Matrix4x4 viewMatrix;
+				Matrix4x4 projectionMatrix;
+				Matrix4x4 cameraWorld;
 
-				//if (debugCamera.IsActive())
-				//{
-				//	//
-				//	viewMatrix = debugCamera.GetMatView();
-				//	projectionMatrix = debugCamera.GetMatProjection();
-				//	cameraWorld = Inverse(viewMatrix);
-				//}
-				//else
-				//{
-				//	cameraWorld = MakeAffineMatrix(cameraTransform.scale, cameraTransform.rotate, cameraTransform.translate);
-				//	viewMatrix = Inverse(cameraWorld);
-				//	projectionMatrix = MakePerspectiveFovMatrix(0.45f, float(WindowsApp::kClientWidth) / float(WindowsApp::kClientHeight), 0.1f, 100.0f);
+				if (debugCamera.IsActive())
+				{
+					//
+					viewMatrix = debugCamera.GetMatView();
+					projectionMatrix = debugCamera.GetMatProjection();
+					cameraWorld = Inverse(viewMatrix);
+				}
+				else
+				{
+					cameraWorld = MakeAffineMatrix(cameraTransform.scale, cameraTransform.rotate, cameraTransform.translate);
+					viewMatrix = Inverse(cameraWorld);
+					projectionMatrix = MakePerspectiveFovMatrix(0.45f, float(WindowsApp::kClientWidth) / float(WindowsApp::kClientHeight), 0.1f, 100.0f);
 
-				//}
+				}
 				//Matrix4x4 bacckToFrontMatrix = MakeRotateYMatrix(std::numbers::pi_v<float>);
 				////全軸ビルボード
 				//Matrix4x4 billboardMatrixFull = Multiply(bacckToFrontMatrix, cameraWorld);
@@ -1220,12 +1220,14 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 				Vector3 rotate1 = object3d_1->GetRotate();
 				rotate1.y += 0.02f;
 				object3d_1->SetRotate(rotate1);
+				object3d_1->SetViewProjectionMatrix(viewMatrix, projectionMatrix);
 				object3d_1->Update();
 
 				// 2つ目を逆方向にY軸回転（反時計回り）
 				Vector3 rotate2 = object3d_2->GetRotate();
 				rotate2.y -= 0.02f;
 				object3d_2->SetRotate(rotate2);
+				object3d_2->SetViewProjectionMatrix(viewMatrix, projectionMatrix);
 				object3d_2->Update();
 				/*sprite->Update();*/
 

@@ -16,6 +16,9 @@ ModelManager* ModelManager::GetInstance()
 
 void ModelManager::Finalize()
 {
+	delete modelBase;
+	modelBase = nullptr;
+
 	delete instance;
 	instance = nullptr;
 }

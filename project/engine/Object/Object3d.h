@@ -40,9 +40,14 @@ public:
 	void SetModel(const std::string& filePath);
 
 	void SetScale(const Vector3& scale) { this->transform.scale = scale; }
-	void SetRotate(const Vector3& rotate) { this->transform.rotate = rotate;
+	void SetRotate(const Vector3& rotate) {
+		this->transform.rotate = rotate;
 	}
-	void SetTranslate(const Vector3& textureSize) { this->transform.translate = textureSize; }
+	void SetTranslate(const Vector3& translate) { this->transform.translate = translate; }
+	void SetViewProjectionMatrix(const Matrix4x4& viewMatrix, const Matrix4x4& projectionMatrix) {
+		this->viewMatrix_ = viewMatrix;
+		this->projectionMatrix_ = projectionMatrix;
+	}
 
 	//getter
 	const Vector3& GetScale()const { return transform.scale; }
@@ -66,5 +71,6 @@ private:
 	DirectionalLight* directionalLightData = nullptr;
 
 	Transform transform{};
-	Transform cameraTransform{};
+	Matrix4x4 viewMatrix_ = MakeIdentity4x4();
+	Matrix4x4 projectionMatrix_ = MakeIdentity4x4();
 };

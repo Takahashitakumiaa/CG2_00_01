@@ -29,27 +29,22 @@ void Object3d::Initialize(Object3dBase* objectBase)
 	directionalLightData->intensity = 1.0f;                               // 輝度1.0
 
 	transform = { {1.0f,1.0f,1.0f},{0.0f,0.0f,0.0f} ,{0.0f,0.0f,0.0f} };
-
-	cameraTransform = {
-			{1.0f,1.0f,1.0f},
-			{std::numbers::pi_v<float> / 3.0f,std::numbers::pi_v<float>,0.0f},
-			{0.0f,23.0f,10.0f}
-	};
 }
 
 void Object3d::Update()
 {
 	Matrix4x4 worldMatrix = MakeAffineMatrix(transform.scale, transform.rotate, transform.translate);
 
-	Matrix4x4 cameraMatrix = MakeAffineMatrix(cameraTransform.scale, cameraTransform.rotate, cameraTransform.translate);
+	transformationMatrixData->WVP = Multiply(worldMatrix, Multiply(viewMatrix_, projectionMatrix_));
+	transformationMatrixData->World = worldMatrix;
 
-	Matrix4x4 viewMatrix= Inverse(cameraMatrix);
+	/*Matrix4x4 viewMatrix= Inverse(cameraMatrix);
 	Matrix4x4 projectionMatrix = MakePerspectiveFovMatrix(
 		0.45f, float(WindowsApp::kClientWidth) / float(WindowsApp::kClientHeight), 0.1f, 100.0f
 	);
 
 	transformationMatrixData->WVP = Multiply(worldMatrix, Multiply(viewMatrix, projectionMatrix));
-	transformationMatrixData->World = worldMatrix;
+	transformationMatrixData->World = worldMatrix;*/
 }
 
 void Object3d::Draw()

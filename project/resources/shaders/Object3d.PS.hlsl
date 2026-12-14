@@ -36,11 +36,6 @@ PixelShaderOutput main(VertexShaderOutput input)
     {
         discard;
     }
-    //textureのa値0の時にPixelを棄却
-    if(output.color.a==0.0)
-    {
-        discard;
-    }
     
     if (gMaterial.enableLighting != 0)
     {
@@ -52,6 +47,12 @@ PixelShaderOutput main(VertexShaderOutput input)
     else
     {
         output.color = gMaterial.color * textureColor;
+    }
+    
+    //textureのa値0の時にPixelを棄却
+    if(output.color.a==0.0)
+    {
+        discard;
     }
 
     return output;
